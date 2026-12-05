@@ -259,7 +259,7 @@ function renderClima(dados, nomeLocal) {
 
             <div class="climaEspec">
                 <div class="climaLinhaTopo">
-                    <span id="localInfo">${local}<i class="iconeClima bi bi-geo-alt-fill"></i></span>
+                    <span id="localInfo"><span class="nomeLocal">${local}</span><i class="iconeClima bi bi-geo-alt-fill"></i></span>
                     <button class="butEditar" onclick="inputCidade.focus()">Editar</button>
                 </div>
                 <p id="climaValor">${temp}°C</p>
@@ -795,13 +795,13 @@ function aplicarTema(preferencia) {
         : preferencia;
 
     document.documentElement.setAttribute('data-tema', tema);
-    botoesTema.forEach((b) => b.classList.toggle('ativo', b.dataset.tema === preferencia));
+    botoesTema.forEach((b) => b.classList.toggle('ativo', b.dataset.opcao === preferencia));
     butNoturno.innerHTML = tema === 'escuro'
         ? '<i class="bi bi-moon-stars"></i>'
         : '<i class="bi bi-sun"></i>';
 }
 
-botoesTema.forEach((b) => b.addEventListener('click', () => aplicarTema(b.dataset.tema)));
+botoesTema.forEach((b) => b.addEventListener('click', () => aplicarTema(b.dataset.opcao)));
 
 butNoturno.addEventListener('click', () => {
     const atual = document.documentElement.getAttribute('data-tema');
