@@ -27,6 +27,7 @@ O projeto foi desenvolvido como exercício prático de integração com múltipl
 - 📰 Notícia em destaque do dia
 - 💬 Frase motivacional diária
 - ✅ Quadro de anotações (estilo kanban) com **drag and drop** entre "Pendentes" e "Concluídas"
+- ⚙️ Página de Configurações separada do painel (tema, nome, cidade padrão e anotações)
 - 🌗 Tema claro, escuro ou automático (segue o sistema), salvo no navegador
 - 🏙️ Cidade padrão configurável, carregada automaticamente ao abrir o painel
 - 💾 Anotações salvas no navegador (localStorage), com contadores e conclusão pelo checkbox

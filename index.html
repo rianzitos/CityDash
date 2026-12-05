@@ -40,7 +40,7 @@
             </div>
             <ul>
                 <li class="itemMenu ativo">
-                    <a href="#topo"><i class="iconeMenu bi bi-house-door-fill"></i><span>Início</span></a>
+                    <a href="#inicio"><i class="iconeMenu bi bi-house-door-fill"></i><span>Início</span></a>
                 </li>
                 <li class="itemMenu">
                     <a href="#configuracoes"><i class="iconeMenu bi bi-gear-fill"></i><span>Configurações</span></a>
@@ -189,39 +189,7 @@
                     </div>
                 </section>
 
-                <div class="linhaInferior">
-                    <section class="card configuracoes" id="configuracoes">
-                        <div class="tituloCard">
-                            <i class="bi bi-gear-fill"></i>
-                            <div>
-                                <p>Configurações</p>
-                                <span>Personalize sua experiência.</span>
-                            </div>
-                        </div>
-
-                        <div class="configCorpo">
-                            <div class="configGrupo">
-                                <span class="configRotulo">Tema</span>
-                                <div class="opcoesTema">
-                                    <button class="opcaoTema" data-opcao="claro"><i class="bi bi-sun"></i>Claro</button>
-                                    <button class="opcaoTema" data-opcao="escuro"><i class="bi bi-moon"></i>Escuro</button>
-                                    <button class="opcaoTema" data-opcao="automatico"><i class="bi bi-display"></i>Automático</button>
-                                </div>
-                            </div>
-
-                            <div class="configGrupo">
-                                <label class="configRotulo" for="inputCidadePadrao">Cidade padrão</label>
-                                <div class="campoCidade">
-                                    <i class="bi bi-search"></i>
-                                    <input id="inputCidadePadrao" type="text" placeholder="Ex.: São Paulo">
-                                    <button class="limparCidade" aria-label="Limpar"><i class="bi bi-x-lg"></i></button>
-                                </div>
-                                <button class="butSalvar">Salvar alterações</button>
-                            </div>
-                        </div>
-                    </section>
-
-                    <section class="card sobre">
+                <section class="card sobre">
                         <div class="sobreTexto">
                             <p class="titSobre"><i class="bi bi-info-circle"></i> Sobre o CityDash</p>
                             <p class="descSobre">CityDash é uma aplicação web que reúne informações úteis sobre o
@@ -243,8 +211,7 @@
                                 <path class="linhaAmarela" d="M70 118c16-6 32-8 48-8s32 2 48 8" />
                             </g>
                         </svg>
-                    </section>
-                </div>
+                </section>
 
             </main>
 
@@ -273,22 +240,115 @@
                         <span class="autorFrase"></span>
                     </div>
                 </section>
-
-                <section class="card citacao">
-                    <svg class="iconeMontanha" viewBox="0 0 48 32" aria-hidden="true">
-                        <path d="M2 30 16 8l7 10 6-7 17 19" fill="none" stroke="currentColor" stroke-width="2.4"
-                            stroke-linejoin="round" stroke-linecap="round" />
-                        <path d="M12 14l4 3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-                        <path d="M16 8V2l6 2-6 2" fill="none" stroke="#f5b82e" stroke-width="2" stroke-linejoin="round" />
-                    </svg>
-                    <span class="tracoCitacao topo"></span>
-                    <p class="textoCitacao">“Grandes conquistas começam com boas decisões diárias.”</p>
-                    <span class="tracoCitacao base"></span>
-                    <span class="assinatura">— CityDash</span>
-                </section>
             </aside>
 
         </div>
+
+        <!-- ===== PÁGINA DE CONFIGURAÇÕES ===== -->
+        <main class="paginaConfig" id="paginaConfig" hidden>
+            <div class="configTopo">
+                <div>
+                    <nav class="trilha" aria-label="Você está em">
+                        <a href="#inicio">Início</a>
+                        <i class="bi bi-chevron-right"></i>
+                        <span>Configurações</span>
+                    </nav>
+                    <h1>Configurações</h1>
+                    <p>Personalize o CityDash do seu jeito. Tudo fica salvo neste navegador.</p>
+                </div>
+                <a class="butVoltar" href="#inicio"><i class="bi bi-arrow-left"></i> Voltar ao painel</a>
+            </div>
+
+            <div class="gradeConfig">
+                <section class="card secaoConfig secaoAparencia">
+                    <div class="cabecalhoSecao">
+                        <span class="iconeSecao azul"><i class="bi bi-palette"></i></span>
+                        <div>
+                            <h2>Aparência</h2>
+                            <p>Escolha como o painel deve aparecer.</p>
+                        </div>
+                    </div>
+                    <div class="opcoesTema">
+                        <button class="opcaoTema" data-opcao="claro">
+                            <span class="previaTema previaClara">
+                                <span class="previaLateral"></span>
+                                <span class="previaCorpo"><span class="previaBanner"></span><span class="previaLinha"></span><span class="previaLinha curta"></span></span>
+                            </span>
+                            <span class="rotuloTema"><i class="bi bi-sun"></i> Claro</span>
+                        </button>
+                        <button class="opcaoTema" data-opcao="escuro">
+                            <span class="previaTema previaEscura">
+                                <span class="previaLateral"></span>
+                                <span class="previaCorpo"><span class="previaBanner"></span><span class="previaLinha"></span><span class="previaLinha curta"></span></span>
+                            </span>
+                            <span class="rotuloTema"><i class="bi bi-moon"></i> Escuro</span>
+                        </button>
+                        <button class="opcaoTema" data-opcao="automatico">
+                            <span class="previaTema previaAuto">
+                                <span class="previaLateral"></span>
+                                <span class="previaCorpo"><span class="previaBanner"></span><span class="previaLinha"></span><span class="previaLinha curta"></span></span>
+                            </span>
+                            <span class="rotuloTema"><i class="bi bi-display"></i> Automático</span>
+                        </button>
+                    </div>
+                </section>
+
+                <section class="card secaoConfig">
+                    <div class="cabecalhoSecao">
+                        <span class="iconeSecao amarelo"><i class="bi bi-person"></i></span>
+                        <div>
+                            <h2>Perfil</h2>
+                            <p>Seu nome aparece na saudação do painel.</p>
+                        </div>
+                    </div>
+                    <div class="perfilLinha">
+                        <span class="avatar avatarGrande">R</span>
+                        <div class="campoTexto">
+                            <label for="inputNome">Seu nome</label>
+                            <input id="inputNome" type="text" maxlength="24" placeholder="Como quer ser chamado?">
+                        </div>
+                    </div>
+                    <button class="butSalvar" id="butSalvarNome">Salvar nome</button>
+                </section>
+
+                <section class="card secaoConfig">
+                    <div class="cabecalhoSecao">
+                        <span class="iconeSecao verde"><i class="bi bi-geo-alt"></i></span>
+                        <div>
+                            <h2>Cidade padrão</h2>
+                            <p>Carregada automaticamente ao abrir o CityDash.</p>
+                        </div>
+                    </div>
+                    <p class="cidadeAtual"><i class="bi bi-geo-alt-fill"></i> Atual: <strong id="cidadeAtualConfig">São Paulo, SP</strong></p>
+                    <div class="campoCidade">
+                        <i class="bi bi-search"></i>
+                        <input id="inputCidadePadrao" type="text" placeholder="Ex.: Curitiba">
+                        <button class="limparCidade" aria-label="Limpar"><i class="bi bi-x-lg"></i></button>
+                    </div>
+                    <button class="butSalvar" id="butSalvarCidade">Salvar cidade</button>
+                </section>
+
+                <section class="card secaoConfig secaoAnotacoes">
+                    <div class="cabecalhoSecao">
+                        <span class="iconeSecao roxo"><i class="bi bi-journal-text"></i></span>
+                        <div>
+                            <h2>Anotações</h2>
+                            <p>Suas anotações ficam salvas neste navegador.</p>
+                        </div>
+                    </div>
+                    <div class="corpoAnotacoesConfig">
+                        <div class="statsAnotacoes">
+                            <div class="stat"><strong id="statPendentes">0</strong><span>Pendentes</span></div>
+                            <div class="stat"><strong id="statConcluidas">0</strong><span>Concluídas</span></div>
+                        </div>
+                        <div class="acoesAnotacoes">
+                            <button class="butSecundario" id="butLimparConcluidas"><i class="bi bi-check2-all"></i> Limpar concluídas</button>
+                            <button class="butPerigo" id="butApagarTudo"><i class="bi bi-trash3"></i> Apagar todas</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>

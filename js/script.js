@@ -16,8 +16,8 @@ const miniTemp = document.querySelector('.miniTemp');
 const miniDesc = document.querySelector('.miniDesc');
 const miniIcone = document.querySelector('.imgMiniClima');
 
-// Nome que aparece na saudação do banner
-const NOME_USUARIO = 'Rian';
+// Nome padrão que aparece na saudação do banner (pode ser trocado na página de Configurações)
+const NOME_PADRAO = 'Rian';
 
 // Cidade carregada ao abrir o painel, caso o usuário ainda não tenha salvo outra nas Configurações
 const CIDADE_PADRAO = { nome: 'São Paulo, SP', lat: -23.5475, lon: -46.63611 };
@@ -26,6 +26,9 @@ const CIDADE_PADRAO = { nome: 'São Paulo, SP', lat: -23.5475, lon: -46.63611 };
 const CHAVE_TEMA = 'citydash:tema';
 const CHAVE_CIDADE = 'citydash:cidade';
 const CHAVE_ANOTACOES = 'citydash:anotacoes';
+const CHAVE_NOME = 'citydash:nome';
+
+let nomeUsuario = localStorage.getItem(CHAVE_NOME) || NOME_PADRAO;
 
 // Siglas dos estados brasileiros, para mostrar "São Paulo, SP" em vez de "São Paulo, Brasil"
 const SIGLAS_ESTADOS = {
@@ -59,10 +62,19 @@ function atualizarSaudacao() {
     let saudacao = 'Boa noite';
     if (hora >= 5 && hora < 12) saudacao = 'Bom dia';
     else if (hora >= 12 && hora < 18) saudacao = 'Boa tarde';
-    document.getElementById('saudacao').textContent = `${saudacao}, ${NOME_USUARIO}!`;
+    document.getElementById('saudacao').textContent = `${saudacao}, ${nomeUsuario}!`;
 }
 
-atualizarSaudacao();
+// Mostra o nome do usuário na saudação, no cabeçalho e na página de Configurações
+function aplicarNome() {
+    atualizarSaudacao();
+    document.querySelector('.nomeUsuario').textContent = nomeUsuario;
+    document.querySelectorAll('.avatar').forEach((a) => {
+        a.textContent = nomeUsuario.charAt(0).toUpperCase();
+    });
+}
+
+aplicarNome();
 setInterval(atualizarSaudacao, 60 * 1000);
 
 /* ===== ÍCONES DE CLIMA (SVG) ===== */
@@ -203,6 +215,7 @@ function selecionarCidade(i) {
     const nomeLocal = formatarNomeLocal(r);
     inputCidade.value = nomeLocal;
     esconderDropdown();
+    irParaInicio();
     carregarClimaPorCoordenadas(r.latitude, r.longitude, nomeLocal);
 }
 
@@ -329,6 +342,7 @@ function usarLocalizacaoAtual() {
         setStatus('Geolocalização não suportada neste navegador.', 'erro');
         return;
     }
+    irParaInicio();
     setStatus('Obtendo localização...');
     navigator.geolocation.getCurrentPosition(
         (position) => {
@@ -422,7 +436,18 @@ function renderEstruturaLocalizacao() {
 
 // Função para renderizar o mapa, com a latitude, longitude e nome do local.
 // Utiliza a API do OpenStreet Map
+let ultimaPosicaoMapa = null;
+
+// Centraliza o mapa no marcador (deslocado um pouco para não ficar atrás do rótulo)
+function centralizarMapa() {
+    if (!mapaInstancia || !ultimaPosicaoMapa) return;
+    mapaInstancia.invalidateSize();
+    mapaInstancia.setView(ultimaPosicaoMapa, 13, { animate: false });
+    mapaInstancia.panBy([-40, 10], { animate: false });
+}
+
 function renderMapa(lat, lon, nomeLocal) {
+    ultimaPosicaoMapa = [lat, lon];
     if (!mapaInstancia) {
         renderEstruturaLocalizacao();
 
@@ -454,9 +479,7 @@ function renderMapa(lat, lon, nomeLocal) {
         marcadorInstancia.setLatLng([lat, lon]);
     }
 
-    // Desloca o centro um pouco para o marcador não ficar atrás do rótulo
-    mapaInstancia.invalidateSize();
-    mapaInstancia.panBy([-40, 10], { animate: false });
+    centralizarMapa();
 
     document.getElementById('labelLocalizacao').textContent = nomeLocal;
     document.getElementById('btnVerMapa').href =
@@ -597,6 +620,8 @@ function atualizarContadores() {
 
     document.getElementById('contadorPendentes').textContent = `(${pendentes})`;
     document.getElementById('contadorConcluidas').textContent = `(${concluidas})`;
+    document.getElementById('statPendentes').textContent = pendentes;
+    document.getElementById('statConcluidas').textContent = concluidas;
     colunaPendentesEl.querySelector('.vazioColuna').classList.toggle('visivel', pendentes === 0);
     colunaConcluidasEl.querySelector('.vazioColuna').classList.toggle('visivel', concluidas === 0);
 }
@@ -814,10 +839,77 @@ midiaClaro.addEventListener('change', () => {
 
 aplicarTema(localStorage.getItem(CHAVE_TEMA) || 'escuro');
 
-/* ===== CIDADE PADRÃO (Configurações) ===== */
+/* ===== PÁGINA DE CONFIGURAÇÕES ===== */
 
+const conteudoEl = document.querySelector('.conteudo');
+const paginaConfigEl = document.getElementById('paginaConfig');
+const inputNome = document.getElementById('inputNome');
+const butSalvarNome = document.getElementById('butSalvarNome');
 const inputCidadePadrao = document.getElementById('inputCidadePadrao');
-const butSalvar = document.querySelector('.butSalvar');
+const butSalvarCidade = document.getElementById('butSalvarCidade');
+const cidadeAtualConfig = document.getElementById('cidadeAtualConfig');
+
+// Troca entre o painel (#inicio) e a página de Configurações (#configuracoes)
+function mostrarPagina() {
+    const naConfig = location.hash === '#configuracoes';
+
+    conteudoEl.hidden = naConfig;
+    paginaConfigEl.hidden = !naConfig;
+    document.title = naConfig ? 'Configurações · CityDash' : 'CityDash';
+
+    document.querySelectorAll('.itemMenu').forEach((item) => {
+        const href = item.querySelector('a').getAttribute('href');
+        item.classList.toggle('ativo', naConfig ? href === '#configuracoes' : href === '#inicio');
+    });
+
+    document.querySelector('.areaPrincipal').scrollTo(0, 0);
+    window.scrollTo(0, 0);
+
+    if (naConfig) {
+        inputNome.value = nomeUsuario;
+        inputCidadePadrao.value = lerCidadeSalva().nome;
+    } else {
+        // o mapa estava escondido: precisa recalcular o tamanho
+        setTimeout(centralizarMapa, 50);
+    }
+}
+
+function irParaInicio() {
+    if (location.hash === '#configuracoes') location.hash = '#inicio';
+}
+
+window.addEventListener('hashchange', mostrarPagina);
+
+// Mostra "Salvo!" por um instante no botão
+function confirmarSalvo(botao, texto) {
+    botao.classList.add('sucesso');
+    botao.innerHTML = '<i class="bi bi-check-lg"></i> Salvo!';
+    setTimeout(() => {
+        botao.classList.remove('sucesso');
+        botao.textContent = texto;
+    }, 1600);
+}
+
+/* --- Perfil --- */
+
+function salvarNome() {
+    const nome = inputNome.value.trim();
+    if (!nome) {
+        inputNome.focus();
+        return;
+    }
+    nomeUsuario = nome;
+    localStorage.setItem(CHAVE_NOME, nome);
+    aplicarNome();
+    confirmarSalvo(butSalvarNome, 'Salvar nome');
+}
+
+butSalvarNome.addEventListener('click', salvarNome);
+inputNome.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') salvarNome();
+});
+
+/* --- Cidade padrão --- */
 
 function lerCidadeSalva() {
     try {
@@ -833,26 +925,26 @@ document.querySelector('.limparCidade').addEventListener('click', () => {
 });
 
 inputCidadePadrao.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') salvarConfiguracoes();
+    if (e.key === 'Enter') salvarCidadePadrao();
 });
 
-butSalvar.addEventListener('click', salvarConfiguracoes);
+butSalvarCidade.addEventListener('click', salvarCidadePadrao);
 
-async function salvarConfiguracoes() {
+async function salvarCidadePadrao() {
     const nome = inputCidadePadrao.value.trim();
     const salva = lerCidadeSalva();
 
     // Se o nome não mudou, não precisa buscar de novo
     if (!nome || nome === salva.nome) {
-        confirmarSalvo();
+        confirmarSalvo(butSalvarCidade, 'Salvar cidade');
         return;
     }
 
-    butSalvar.textContent = 'Salvando...';
+    butSalvarCidade.textContent = 'Salvando...';
     try {
         const data = await buscarCidades(nome, 1);
         if (!data.results || data.results.length === 0) {
-            butSalvar.textContent = 'Salvar alterações';
+            butSalvarCidade.textContent = 'Salvar cidade';
             setStatus('Cidade não encontrada. Verifique o nome.', 'erro');
             return;
         }
@@ -861,40 +953,31 @@ async function salvarConfiguracoes() {
         const cidade = { nome: formatarNomeLocal(r), lat: r.latitude, lon: r.longitude };
         localStorage.setItem(CHAVE_CIDADE, JSON.stringify(cidade));
         inputCidadePadrao.value = cidade.nome;
-        confirmarSalvo();
+        cidadeAtualConfig.textContent = cidade.nome;
+        confirmarSalvo(butSalvarCidade, 'Salvar cidade');
         carregarClimaPorCoordenadas(cidade.lat, cidade.lon, cidade.nome);
     } catch (e) {
-        butSalvar.textContent = 'Salvar alterações';
+        butSalvarCidade.textContent = 'Salvar cidade';
         setStatus('Erro ao salvar a cidade. Tente novamente.', 'erro');
     }
 }
 
-function confirmarSalvo() {
-    butSalvar.classList.add('sucesso');
-    butSalvar.innerHTML = '<i class="bi bi-check-lg"></i> Salvo!';
-    setTimeout(() => {
-        butSalvar.classList.remove('sucesso');
-        butSalvar.textContent = 'Salvar alterações';
-    }, 1600);
-}
+/* --- Anotações --- */
 
-/* ===== MENU LATERAL E NOTIFICAÇÕES ===== */
-
-document.querySelectorAll('.itemMenu a').forEach((link) => {
-    link.addEventListener('click', (e) => {
-        e.preventDefault();
-        document.querySelectorAll('.itemMenu').forEach((i) => i.classList.remove('ativo'));
-        link.parentElement.classList.add('ativo');
-
-        const alvo = document.querySelector(link.getAttribute('href'));
-        if (link.getAttribute('href') === '#topo') {
-            document.querySelector('.areaPrincipal').scrollTo({ top: 0, behavior: 'smooth' });
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        } else if (alvo) {
-            alvo.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-    });
+document.getElementById('butLimparConcluidas').addEventListener('click', () => {
+    colunaConcluidasEl.querySelectorAll('.atividadeConcluida').forEach((item) => item.remove());
+    salvarAnotacoes();
 });
+
+document.getElementById('butApagarTudo').addEventListener('click', () => {
+    const total = document.querySelectorAll('.atividadePendente, .atividadeConcluida').length;
+    if (!total) return;
+    if (!confirm(`Apagar todas as ${total} anotações? Essa ação não pode ser desfeita.`)) return;
+    document.querySelectorAll('.atividadePendente, .atividadeConcluida').forEach((item) => item.remove());
+    salvarAnotacoes();
+});
+
+/* ===== NOTIFICAÇÕES ===== */
 
 const butNotifica = document.querySelector('.butNotifica');
 const painelNotifica = document.querySelector('.painelNotifica');
@@ -913,7 +996,8 @@ document.addEventListener('click', (e) => {
 /* ===== INÍCIO: carrega a cidade padrão ===== */
 
 const cidadeInicial = lerCidadeSalva();
-inputCidadePadrao.value = cidadeInicial.nome;
+cidadeAtualConfig.textContent = cidadeInicial.nome;
+mostrarPagina();
 carregarClimaPorCoordenadas(cidadeInicial.lat, cidadeInicial.lon, cidadeInicial.nome);
 
 // ESSA PARTE DE BAIXO AQUI É PARA O MAPA NÃO QUEBRAR EM CELULARES

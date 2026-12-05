@@ -1506,101 +1506,6 @@ body.modoArrastar .zonaSoltar {
     background-color: rgba(47, 123, 255, 0.12);
 }
 
-/* =============================================
-   LINHA INFERIOR (configurações + sobre)
-   ============================================= */
-.linhaInferior {
-    display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    gap: 1.1rem;
-}
-
-.tituloCard {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.8rem;
-}
-
-.tituloCard>i {
-    font-size: 1.4rem;
-    line-height: 1;
-}
-
-.tituloCard p {
-    font-weight: 700;
-    font-size: 0.98rem;
-}
-
-.tituloCard span {
-    font-size: 0.72rem;
-    color: var(--texto-suave);
-}
-
-.configCorpo {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.1rem;
-    margin-top: 1.1rem;
-}
-
-.configGrupo {
-    display: flex;
-    flex-direction: column;
-    gap: 0.55rem;
-    min-width: 0;
-}
-
-.configGrupo:last-child {
-    flex: 1 1 11.5rem;
-}
-
-.configRotulo {
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--texto-2);
-}
-
-.opcoesTema {
-    display: flex;
-    gap: 0.45rem;
-}
-
-.opcaoTema {
-    width: 4.3rem;
-    height: 4rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.35rem;
-    border-radius: var(--raio-sm);
-    border: 1px solid var(--borda-forte);
-    background-color: var(--superficie-2);
-    color: var(--texto-2);
-    font-size: 0.68rem;
-    font-weight: 500;
-    transition: border-color var(--transicao), background-color var(--transicao), color var(--transicao);
-}
-
-.opcaoTema i {
-    font-size: 1.05rem;
-}
-
-.opcaoTema[data-opcao="claro"] i {
-    color: var(--amarelo);
-}
-
-.opcaoTema:hover {
-    border-color: var(--azul-claro);
-    color: var(--texto);
-}
-
-.opcaoTema.ativo {
-    border: 2px solid var(--azul);
-    background-color: rgba(47, 123, 255, 0.12);
-    color: var(--texto);
-}
-
 .campoCidade {
     display: flex;
     align-items: center;
@@ -1650,7 +1555,8 @@ body.modoArrastar .zonaSoltar {
     box-shadow: 0 6px 18px rgba(248, 191, 44, 0.25);
 }
 
-.butSalvar.sucesso {
+.butSalvar.sucesso,
+.butSecundario.sucesso {
     background: linear-gradient(180deg, #34d27a, #16a34a);
     color: #ffffff;
 }
@@ -1680,6 +1586,7 @@ body.modoArrastar .zonaSoltar {
 }
 
 .descSobre {
+    max-width: 44rem;
     margin-top: 0.9rem;
     font-size: 0.8rem;
     line-height: 1.6;
@@ -1976,57 +1883,402 @@ body.modoArrastar .zonaSoltar {
     color: var(--texto-suave);
 }
 
-/* citação decorativa */
-.citacao {
-    min-height: 12.5rem;
-    padding: 1.4rem 1.5rem 1.1rem;
-    overflow: hidden;
+/* =============================================
+   PÁGINA DE CONFIGURAÇÕES
+   ============================================= */
+[hidden] {
+    display: none !important;
 }
 
-.iconeMontanha {
-    position: absolute;
-    top: 1.3rem;
-    left: 1.3rem;
-    width: 2.6rem;
-    color: var(--texto);
+.paginaConfig {
+    width: 100%;
+    max-width: 64rem;
+    padding: 0.5rem 2.5rem 2.5rem;
+    animation: aparecer 0.3s ease;
 }
 
-.tracoCitacao {
-    position: absolute;
-    height: 2px;
-    border-radius: 2px;
-    background: linear-gradient(90deg, transparent, var(--amarelo) 30%, var(--amarelo));
-    transform: rotate(-6deg);
+.configTopo {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.6rem;
 }
 
-.tracoCitacao.topo {
-    top: 2.2rem;
-    left: 4.5rem;
-    width: 5rem;
-}
-
-.tracoCitacao.base {
-    bottom: 2.1rem;
-    right: 1.8rem;
-    width: 10rem;
-}
-
-.textoCitacao {
-    margin: 2.1rem 0 1.6rem 3.6rem;
-    font-family: var(--fonte-manuscrita);
-    font-size: 1.55rem;
-    font-weight: 500;
-    line-height: 1.2;
-    color: var(--texto);
-    transform: rotate(-5deg);
-}
-
-.assinatura {
-    position: absolute;
-    right: 1.4rem;
-    bottom: 0.7rem;
-    font-size: 0.7rem;
+.trilha {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.76rem;
     color: var(--texto-suave);
+    margin-bottom: 0.55rem;
+}
+
+.trilha a {
+    color: var(--texto-suave);
+    text-decoration: none;
+}
+
+.trilha a:hover {
+    color: var(--azul-claro);
+}
+
+.trilha i {
+    font-size: 0.6rem;
+}
+
+.trilha span {
+    color: var(--texto-2);
+}
+
+.configTopo h1 {
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.configTopo p {
+    margin-top: 0.3rem;
+    font-size: 0.9rem;
+    color: var(--texto-2);
+}
+
+.butVoltar {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+    height: 2.5rem;
+    padding: 0 1rem;
+    border-radius: var(--raio-sm);
+    border: 1px solid var(--borda-forte);
+    background-color: var(--superficie-solida);
+    color: var(--texto-2);
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color var(--transicao), color var(--transicao);
+}
+
+.butVoltar:hover {
+    border-color: var(--azul);
+    color: var(--texto);
+}
+
+.gradeConfig {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+}
+
+.secaoAparencia,
+.secaoAnotacoes {
+    grid-column: 1 / -1;
+}
+
+.secaoConfig {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.4rem;
+}
+
+.cabecalhoSecao {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+}
+
+.cabecalhoSecao h2 {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.cabecalhoSecao p {
+    margin-top: 0.15rem;
+    font-size: 0.78rem;
+    color: var(--texto-suave);
+}
+
+.iconeSecao {
+    width: 2.5rem;
+    height: 2.5rem;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    font-size: 1.15rem;
+}
+
+.iconeSecao.azul {
+    background-color: rgba(47, 123, 255, 0.15);
+    color: var(--azul-claro);
+}
+
+.iconeSecao.amarelo {
+    background-color: rgba(248, 191, 44, 0.15);
+    color: var(--amarelo);
+}
+
+.iconeSecao.verde {
+    background-color: rgba(34, 197, 94, 0.15);
+    color: var(--verde);
+}
+
+.iconeSecao.roxo {
+    background-color: rgba(139, 92, 246, 0.16);
+    color: #a78bfa;
+}
+
+/* opções de tema com prévia */
+.opcoesTema {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.opcaoTema {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: 0.7rem;
+    border-radius: 12px;
+    border: 1px solid var(--borda-forte);
+    background-color: var(--superficie-2);
+    color: var(--texto-2);
+    text-align: left;
+    transition: border-color var(--transicao), background-color var(--transicao), transform var(--transicao);
+}
+
+.opcaoTema:hover {
+    border-color: var(--azul-claro);
+    transform: translateY(-2px);
+}
+
+.opcaoTema.ativo {
+    border-color: var(--azul);
+    box-shadow: 0 0 0 2px var(--azul);
+    background-color: rgba(47, 123, 255, 0.1);
+    color: var(--texto);
+}
+
+.rotuloTema {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0 0.2rem;
+}
+
+.opcaoTema[data-opcao="claro"] .rotuloTema i {
+    color: var(--amarelo);
+}
+
+.previaTema {
+    display: flex;
+    height: 5.6rem;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--borda);
+}
+
+.previaLateral {
+    width: 22%;
+    background-color: #0b1226;
+}
+
+.previaCorpo {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.45rem;
+}
+
+.previaBanner {
+    height: 1.7rem;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #1c1f4d, #a0465a 70%, #e0703f);
+}
+
+.previaLinha {
+    height: 0.45rem;
+    border-radius: 3px;
+}
+
+.previaLinha.curta {
+    width: 60%;
+}
+
+.previaClara .previaCorpo {
+    background-color: #eef2f9;
+}
+
+.previaClara .previaLinha {
+    background-color: #ffffff;
+    box-shadow: 0 0 0 1px rgba(30, 58, 138, 0.12);
+}
+
+.previaEscura .previaCorpo {
+    background-color: #060a16;
+}
+
+.previaEscura .previaLinha {
+    background-color: #141e3d;
+}
+
+.previaAuto .previaCorpo {
+    background: linear-gradient(105deg, #eef2f9 50%, #060a16 50%);
+}
+
+.previaAuto .previaLinha {
+    background: linear-gradient(105deg, #ffffff 50%, #141e3d 50%);
+}
+
+/* perfil */
+.perfilLinha {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.avatarGrande {
+    width: 3.4rem;
+    height: 3.4rem;
+    flex-shrink: 0;
+    font-size: 1.3rem;
+}
+
+.campoTexto {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.campoTexto label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--texto-2);
+}
+
+.campoTexto input {
+    height: 2.5rem;
+    padding: 0 0.9rem;
+    border-radius: var(--raio-sm);
+    border: 1px solid var(--borda-forte);
+    background-color: var(--campo);
+    color: var(--texto);
+    font-size: 0.85rem;
+    outline: none;
+    transition: border-color var(--transicao);
+}
+
+.campoTexto input:focus {
+    border-color: var(--azul);
+}
+
+.secaoConfig .butSalvar {
+    margin-top: auto;
+    align-self: flex-start;
+    min-width: 9rem;
+}
+
+/* cidade padrão */
+.cidadeAtual {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.8rem;
+    color: var(--texto-suave);
+}
+
+.cidadeAtual i {
+    color: var(--verde);
+}
+
+.cidadeAtual strong {
+    color: var(--texto);
+}
+
+.secaoConfig .campoCidade {
+    height: 2.5rem;
+}
+
+/* anotações */
+.corpoAnotacoesConfig {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.statsAnotacoes {
+    display: flex;
+    gap: 0.8rem;
+}
+
+.stat {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding: 0.7rem 1.1rem;
+    border-radius: var(--raio-sm);
+    background-color: var(--superficie-2);
+    border: 1px solid var(--borda);
+    font-size: 0.8rem;
+    color: var(--texto-suave);
+}
+
+.stat strong {
+    font-size: 1.35rem;
+    color: var(--texto);
+}
+
+.acoesAnotacoes {
+    display: flex;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+}
+
+.butSecundario,
+.butPerigo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2.5rem;
+    padding: 0 1rem;
+    border-radius: var(--raio-sm);
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: background-color var(--transicao), border-color var(--transicao), color var(--transicao);
+}
+
+.butSecundario {
+    border: 1px solid var(--borda-forte);
+    background-color: var(--superficie-2);
+    color: var(--texto);
+}
+
+.butSecundario:hover {
+    border-color: var(--azul);
+}
+
+.butPerigo {
+    border: 1px solid rgba(240, 82, 82, 0.45);
+    background-color: rgba(240, 82, 82, 0.1);
+    color: #ff8a8a;
+}
+
+[data-tema="claro"] .butPerigo {
+    color: #d32f2f;
+}
+
+.butPerigo:hover {
+    background-color: rgba(240, 82, 82, 0.2);
 }
 
 /* =============================================
@@ -2063,9 +2315,6 @@ body.modoArrastar .zonaSoltar {
         min-height: 4rem;
     }
 
-    .linhaInferior {
-        grid-template-columns: 1fr;
-    }
 }
 
 /* tablets: coluna da direita desce para baixo */
@@ -2208,8 +2457,7 @@ body.modoArrastar .zonaSoltar {
 
     .cardsInfo,
     .colunaDireita,
-    .anotacoesColunas,
-    .configCorpo {
+    .anotacoesColunas {
         grid-template-columns: 1fr;
     }
 
@@ -2242,6 +2490,35 @@ body.modoArrastar .zonaSoltar {
         max-width: none;
     }
 
+    .paginaConfig {
+        padding: 0.5rem 1rem 1.5rem;
+    }
+
+    .configTopo {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .gradeConfig {
+        grid-template-columns: 1fr;
+    }
+
+    .opcoesTema {
+        gap: 0.5rem;
+    }
+
+    .opcaoTema {
+        padding: 0.45rem;
+    }
+
+    .rotuloTema {
+        font-size: 0.74rem;
+    }
+
+    .previaTema {
+        height: 4.5rem;
+    }
+
     .nomeUsuario {
         display: none;
     }
@@ -2258,11 +2535,6 @@ body.modoArrastar .zonaSoltar {
         flex-direction: column;
     }
 
-    .opcaoTema {
-        flex: 1;
-        width: auto;
-    }
-
     .listaPrevisao {
         overflow-x: auto;
     }
@@ -2270,11 +2542,6 @@ body.modoArrastar .zonaSoltar {
     .diaPrevisao {
         flex: 0 0 auto;
         width: 4.2rem;
-    }
-
-    .textoCitacao {
-        margin-left: 3rem;
-        font-size: 1.35rem;
     }
 }
 
