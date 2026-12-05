@@ -1,130 +1,290 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-tema="escuro">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CityDash</title>
 
-    <link rel="stylesheet" href="css/style.css">
+    <!-- Aplica o tema salvo antes de desenhar a página (evita "piscar" o tema errado) -->
+    <script>
+        (function () {
+            var pref = localStorage.getItem('citydash:tema') || 'escuro';
+            if (pref === 'automatico') {
+                pref = window.matchMedia('(prefers-color-scheme: light)').matches ? 'claro' : 'escuro';
+            }
+            document.documentElement.setAttribute('data-tema', pref);
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Caveat:wght@500;700&display=swap">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
-    <!-- NOVO: Leaflet -->
+    <!-- Leaflet (mapa) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+    <link rel="stylesheet" href="css/style.css">
     <link rel="shortcut icon" href="assets/icons/favicon.svg" type="image/x-icon">
 </head>
 
 <body class="app">
 
+    <!-- ===== BARRA LATERAL ===== -->
     <aside class="barraLateral">
-
 
         <nav class="menu">
             <div class="containerLogo">
                 <img class="logo" src="assets/img/logo.svg" alt="Logo CityDash">
-                <p id="mensagemLogo">Seu painel pessoal de informações</p>
+                <p id="mensagemLogo">Seu painel pessoal de informações.</p>
             </div>
             <ul>
                 <li class="itemMenu ativo">
-                    <a href="#"><i class="iconeMenu bi bi-house-door-fill"></i><span>Início</span></a>
+                    <a href="#topo"><i class="iconeMenu bi bi-house-door-fill"></i><span>Início</span></a>
                 </li>
                 <li class="itemMenu">
-                    <a href="#"><i class="iconeMenu bi bi-gear-fill"></i><span>Configurações</span></a>
+                    <a href="#configuracoes"><i class="iconeMenu bi bi-gear-fill"></i><span>Configurações</span></a>
                 </li>
             </ul>
         </nav>
 
-        <!-- mini card fixo embaixo da sidebar, como no print -->
+        <!-- mini card fixo embaixo da sidebar -->
         <div class="miniClima">
             <div class="containerMiniClima">
                 <i class="iconeMiniLocal bi bi-geo-alt-fill"></i>
-                <span class="miniLocal"> </span>
+                <span class="miniLocal">Nenhuma cidade</span>
             </div>
             <div class="miniInfo">
-                <img class="imgMiniClima" src="assets/img/clima.svg" alt="">
-                <span class="miniTemp"></span>
+                <span class="imgMiniClima"></span>
+                <div>
+                    <span class="miniTemp">--°C</span>
+                    <span class="miniDesc">Busque uma cidade</span>
+                </div>
             </div>
-            <span class="miniDesc"></span>
         </div>
     </aside>
 
-    <!-- ESSA DIV É A CHAVE: envolve header + conteúdo, empurrados pra direita da sidebar -->
-    <div class="areaPrincipal">
+    <!-- envolve header + conteúdo, à direita da sidebar -->
+    <div class="areaPrincipal" id="topo">
 
         <header class="cabecalho">
             <div class="containerPesquisa">
-                <input id="input-cidade" class="barraPesquisa" type="text" placeholder="Digite uma cidade...">
-                <button class="butBuscar">
-                    <i class="bi bi-search"></i> Buscar
-                </button>
-                <button class="butLocalizacao" onclick="usarLocalizacaoAtual()">
-                    <i class="bi bi-cursor-fill"></i> Usar minha localização
-                </button>
+                <div class="campoPesquisa">
+                    <button class="butBuscar" title="Buscar cidade" aria-label="Buscar cidade">
+                        <i class="bi bi-search"></i>
+                    </button>
+                    <input id="input-cidade" class="barraPesquisa" type="text" placeholder="Digite uma cidade..."
+                        autocomplete="off">
+                    <span class="divisorPesquisa"></span>
+                    <button class="butLocalizacao" onclick="usarLocalizacaoAtual()">
+                        <i class="bi bi-cursor"></i> <span>Usar minha localização</span>
+                    </button>
+                </div>
 
                 <div id="resultados-cidade" class="resultadosCidade"></div>
             </div>
 
-            <!-- NOVO: elemento que o setStatus() precisa pra mostrar "Carregando..." / erros -->
-            <div id="status"></div>
+            <!-- mostra "Carregando..." / erros (setStatus) -->
+            <div id="status" aria-live="polite"></div>
 
             <div class="botoes">
-                <button class="butNoturno"><i class="bi bi-moon-fill"></i></button>
-                <button class="butNotifica"><i class="bi bi-bell-fill"></i></button>
+                <button class="butNoturno" title="Alternar tema" aria-label="Alternar tema">
+                    <i class="bi bi-moon-stars"></i>
+                </button>
+                <div class="notificacoes">
+                    <button class="butNotifica" title="Notificações" aria-label="Notificações">
+                        <i class="bi bi-bell"></i><span class="pontoNotifica"></span>
+                    </button>
+                    <div class="painelNotifica">
+                        <p class="titPainel">Notificações</p>
+                        <div class="itemNotifica">
+                            <i class="bi bi-stars"></i>
+                            <div>
+                                <strong>Bem-vindo ao novo CityDash!</strong>
+                                <span>Visual renovado, tema claro e escuro.</span>
+                            </div>
+                        </div>
+                        <div class="itemNotifica">
+                            <i class="bi bi-cloud-check"></i>
+                            <div>
+                                <strong>Anotações salvas</strong>
+                                <span>Suas anotações ficam salvas no navegador.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="butUsuario">
+                    <span class="avatar">R</span>
+                    <span class="nomeUsuario">Rian</span>
+                    <i class="bi bi-chevron-down"></i>
+                </button>
             </div>
         </header>
 
-        <!-- aqui embaixo do header: 2 colunas (conteúdo principal + sidebar direita) -->
+        <!-- 2 colunas (conteúdo principal + coluna direita) -->
         <div class="conteudo">
 
             <main class="colunaPrincipal">
 
                 <section class="banner">
-                    <h1>Boa tarde, Usuário!</h1>
-                    <p>Aqui estão as informações da sua cidade.</p>
+                    <div class="bannerCeu"></div>
+                    <div class="bannerCidade"></div>
+                    <div class="bannerTexto">
+                        <h1 id="saudacao">Olá, Rian!</h1>
+                        <p>Aqui estão as informações da sua cidade.</p>
+                    </div>
                 </section>
 
                 <section class="cardsInfo">
                     <div class="card cardClima">
+                        <div class="estadoVazio">
+                            <i class="bi bi-cloud-sun"></i>
+                            <p>Busque uma cidade ou use sua localização para ver o clima.</p>
+                        </div>
                     </div>
 
                     <div class="card cardHorario">
+                        <div class="estadoVazio">
+                            <i class="bi bi-clock"></i>
+                            <p>O horário local aparece aqui.</p>
+                        </div>
                     </div>
-                    <div class="card cardLocalizacao"></div>
+
+                    <div class="card cardLocalizacao">
+                        <div class="estadoVazio">
+                            <i class="bi bi-geo-alt"></i>
+                            <p>O mapa da cidade aparece aqui.</p>
+                        </div>
+                    </div>
                 </section>
 
                 <section class="card anotacoes">
-                    <p class="titAnotacoes"><i class="iconeAnotacoes bi bi-card-text"></i> Minhas anotações</p>
+                    <div class="anotacoesTopo">
+                        <p class="titAnotacoes"><i class="iconeAnotacoes bi bi-journal-text"></i> Minhas anotações</p>
+                        <span class="salvoNavegador"><i class="bi bi-cloud-check"></i> <span>Salvo no navegador</span></span>
+                    </div>
                     <div class="anotacoesInput">
-                        <input id="inputAnotacao" type="text" placeholder="Digite uma anotação...">
-                        <button id="butAnotacao">+ Adicionar</button>
+                        <input id="inputAnotacao" type="text" placeholder="Digite uma anotação..." maxlength="80">
+                        <button id="butAnotacao"><i class="bi bi-plus-lg"></i> Adicionar</button>
                     </div>
                     <div class="anotacoesColunas">
                         <div class="colunaPendentes">
-                            <p id="titPendentes"><img class="iconePendente" src="assets/img/pendente.png"
-                                    alt="Ícone de Pendente"> Pendentes
+                            <p id="titPendentes">
+                                <span class="iconeColuna"><i class="bi bi-hourglass-split"></i></span>
+                                Pendentes <span class="contador" id="contadorPendentes">(0)</span>
                             </p>
-
+                            <p class="vazioColuna">Nenhuma anotação pendente.</p>
                         </div>
                         <div class="colunaConcluidas">
                             <p id="titConcluidas">
-                                <img class="iconeConcluidas" src="assets/img/correto.png" alt="Ícone de Concluido">
-                                Concluídas
+                                <span class="iconeColuna"><i class="bi bi-check-lg"></i></span>
+                                Concluídas <span class="contador" id="contadorConcluidas">(0)</span>
                             </p>
-
+                            <p class="vazioColuna">Nada concluído ainda.</p>
+                        </div>
+                        <div class="zonaSoltar">
+                            <i class="bi bi-arrows-move"></i>
+                            <p>Arraste e solte aqui<br>para mover a anotação</p>
                         </div>
                     </div>
                 </section>
 
+                <div class="linhaInferior">
+                    <section class="card configuracoes" id="configuracoes">
+                        <div class="tituloCard">
+                            <i class="bi bi-gear-fill"></i>
+                            <div>
+                                <p>Configurações</p>
+                                <span>Personalize sua experiência.</span>
+                            </div>
+                        </div>
 
+                        <div class="configCorpo">
+                            <div class="configGrupo">
+                                <span class="configRotulo">Tema</span>
+                                <div class="opcoesTema">
+                                    <button class="opcaoTema" data-tema="claro"><i class="bi bi-sun"></i>Claro</button>
+                                    <button class="opcaoTema" data-tema="escuro"><i class="bi bi-moon"></i>Escuro</button>
+                                    <button class="opcaoTema" data-tema="automatico"><i class="bi bi-display"></i>Automático</button>
+                                </div>
+                            </div>
+
+                            <div class="configGrupo">
+                                <label class="configRotulo" for="inputCidadePadrao">Cidade padrão</label>
+                                <div class="campoCidade">
+                                    <i class="bi bi-search"></i>
+                                    <input id="inputCidadePadrao" type="text" placeholder="Ex.: São Paulo">
+                                    <button class="limparCidade" aria-label="Limpar"><i class="bi bi-x-lg"></i></button>
+                                </div>
+                                <button class="butSalvar">Salvar alterações</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="card sobre">
+                        <div class="sobreTexto">
+                            <p class="titSobre"><i class="bi bi-info-circle"></i> Sobre o CityDash</p>
+                            <p class="descSobre">CityDash é uma aplicação web que reúne informações úteis sobre o
+                                clima, horário, localização e muito mais, para deixar o seu dia mais prático.</p>
+                            <div class="tecnologias">
+                                <span class="selo html"><i class="bi bi-filetype-html"></i> HTML5</span>
+                                <span class="selo css"><i class="bi bi-filetype-css"></i> CSS3</span>
+                                <span class="selo js"><i class="bi bi-filetype-js"></i> JavaScript</span>
+                            </div>
+                        </div>
+                        <svg class="sobreIlustracao" viewBox="0 0 220 140" aria-hidden="true">
+                            <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <path class="linhaAzul" d="M10 132h200" />
+                                <path class="linhaAzul" d="M28 132V92h18v40M52 132V70h16v62M150 132V60h14v72M170 132V84h20v48M194 132v-30h12v30" />
+                                <path class="linhaAzul" d="M56 80h8M56 92h8M56 104h8M154 72h6M154 86h6M154 100h6M174 96h12M174 110h12" />
+                                <path class="linhaAmarela" d="M100 132l18-118 18 118" />
+                                <path class="linhaAmarela" d="M106 132l12-90 12 90" />
+                                <path class="linhaAmarela" d="M118 14 72 132M118 14 82 132M118 14 92 132M118 14l46 118M118 14l36 118M118 14l26 118" />
+                                <path class="linhaAmarela" d="M70 118c16-6 32-8 48-8s32 2 48 8" />
+                            </g>
+                        </svg>
+                    </section>
+                </div>
 
             </main>
 
             <aside class="colunaDireita">
-                <section class="card noticias"></section>
-                <section class="card previsao"></section>
+                <section class="card noticias">
+                    <div class="noticiaHeader">
+                        <p id="titNoticias"><i class="iconeNoticias bi bi-newspaper"></i> Notícias do dia</p>
+                    </div>
+                    <div class="esqueleto esqImagem"></div>
+                    <div class="esqueleto esqLinha"></div>
+                    <div class="esqueleto esqLinha curta"></div>
+                </section>
+
+                <section class="card previsao">
+                    <p id="titPrevisao"><i class="iconePrevisaoTit bi bi-calendar3"></i> Previsão do tempo</p>
+                    <div class="listaPrevisao vazia">
+                        <p>A previsão de 5 dias aparece após escolher uma cidade.</p>
+                    </div>
+                </section>
+
                 <section class="card dica">
-                    <p class="titFrase"><i class="iconeLampada bi bi-lightbulb"></i> Frase do dia</p>
-                    <p class="frase">
-                    </p>
+                    <span class="iconeDica"><i class="iconeLampada bi bi-lightbulb"></i></span>
+                    <div>
+                        <p class="titFrase">Frase do dia</p>
+                        <p class="frase"><i class="bi bi-quote"></i><span class="textoFrase">Carregando frase...</span></p>
+                        <span class="autorFrase"></span>
+                    </div>
+                </section>
+
+                <section class="card citacao">
+                    <svg class="iconeMontanha" viewBox="0 0 48 32" aria-hidden="true">
+                        <path d="M2 30 16 8l7 10 6-7 17 19" fill="none" stroke="currentColor" stroke-width="2.4"
+                            stroke-linejoin="round" stroke-linecap="round" />
+                        <path d="M12 14l4 3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        <path d="M16 8V2l6 2-6 2" fill="none" stroke="#f5b82e" stroke-width="2" stroke-linejoin="round" />
+                    </svg>
+                    <span class="tracoCitacao topo"></span>
+                    <p class="textoCitacao">“Grandes conquistas começam com boas decisões diárias.”</p>
+                    <span class="tracoCitacao base"></span>
+                    <span class="assinatura">— CityDash</span>
                 </section>
             </aside>
 
