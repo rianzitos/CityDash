@@ -99,6 +99,9 @@ html,
 body {
     height: 100%;
     overflow-x: hidden;
+    /* "clip" corta a sobra horizontal sem criar uma área de rolagem,
+       assim a barra do topo no celular continua fixa (sticky) */
+    overflow-x: clip;
 }
 
 body {
