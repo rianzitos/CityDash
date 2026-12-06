@@ -114,8 +114,8 @@
                     </div>
                 </div>
                 <button class="butUsuario">
-                    <span class="avatar">R</span>
-                    <span class="nomeUsuario">Rian</span>
+                    <span class="avatar">U</span>
+                    <span class="nomeUsuario">Usuário</span>
                     <i class="bi bi-chevron-down"></i>
                 </button>
             </div>
@@ -130,7 +130,7 @@
                     <div class="bannerCeu"></div>
                     <div class="bannerCidade"></div>
                     <div class="bannerTexto">
-                        <h1 id="saudacao">Olá, Rian!</h1>
+                        <h1 id="saudacao">Olá, Usuário!</h1>
                         <p>Aqui estão as informações da sua cidade.</p>
                     </div>
                 </section>
@@ -161,7 +161,14 @@
                 <section class="card anotacoes">
                     <div class="anotacoesTopo">
                         <p class="titAnotacoes"><i class="iconeAnotacoes bi bi-journal-text"></i> Minhas anotações</p>
-                        <span class="salvoNavegador"><i class="bi bi-cloud-check"></i> <span>Salvo no navegador</span></span>
+                        <div class="infoAnotacoes">
+                            <span class="dicaArrastar" title="Arraste uma anotação de uma coluna para a outra">
+                                <i class="bi bi-arrows-move"></i>
+                                <span class="textoMouse">Arraste as anotações entre as colunas</span>
+                                <span class="textoToque">Toque na caixinha para concluir</span>
+                            </span>
+                            <span class="salvoNavegador"><i class="bi bi-cloud-check"></i> <span>Salvo no navegador</span></span>
+                        </div>
                     </div>
                     <div class="anotacoesInput">
                         <input id="inputAnotacao" type="text" placeholder="Digite uma anotação..." maxlength="80">
@@ -182,35 +189,7 @@
                             </p>
                             <p class="vazioColuna">Nada concluído ainda.</p>
                         </div>
-                        <div class="zonaSoltar">
-                            <i class="bi bi-arrows-move"></i>
-                            <p>Arraste e solte aqui<br>para mover a anotação</p>
-                        </div>
                     </div>
-                </section>
-
-                <section class="card sobre">
-                        <div class="sobreTexto">
-                            <p class="titSobre"><i class="bi bi-info-circle"></i> Sobre o CityDash</p>
-                            <p class="descSobre">CityDash é uma aplicação web que reúne informações úteis sobre o
-                                clima, horário, localização e muito mais, para deixar o seu dia mais prático.</p>
-                            <div class="tecnologias">
-                                <span class="selo html"><i class="bi bi-filetype-html"></i> HTML5</span>
-                                <span class="selo css"><i class="bi bi-filetype-css"></i> CSS3</span>
-                                <span class="selo js"><i class="bi bi-filetype-js"></i> JavaScript</span>
-                            </div>
-                        </div>
-                        <svg class="sobreIlustracao" viewBox="0 0 220 140" aria-hidden="true">
-                            <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-                                <path class="linhaAzul" d="M10 132h200" />
-                                <path class="linhaAzul" d="M28 132V92h18v40M52 132V70h16v62M150 132V60h14v72M170 132V84h20v48M194 132v-30h12v30" />
-                                <path class="linhaAzul" d="M56 80h8M56 92h8M56 104h8M154 72h6M154 86h6M154 100h6M174 96h12M174 110h12" />
-                                <path class="linhaAmarela" d="M100 132l18-118 18 118" />
-                                <path class="linhaAmarela" d="M106 132l12-90 12 90" />
-                                <path class="linhaAmarela" d="M118 14 72 132M118 14 82 132M118 14 92 132M118 14l46 118M118 14l36 118M118 14l26 118" />
-                                <path class="linhaAmarela" d="M70 118c16-6 32-8 48-8s32 2 48 8" />
-                            </g>
-                        </svg>
                 </section>
 
             </main>
@@ -302,7 +281,7 @@
                         </div>
                     </div>
                     <div class="perfilLinha">
-                        <span class="avatar avatarGrande">R</span>
+                        <span class="avatar avatarGrande">U</span>
                         <div class="campoTexto">
                             <label for="inputNome">Seu nome</label>
                             <input id="inputNome" type="text" maxlength="24" placeholder="Como quer ser chamado?">
@@ -316,7 +295,7 @@
                         <span class="iconeSecao verde"><i class="bi bi-geo-alt"></i></span>
                         <div>
                             <h2>Cidade padrão</h2>
-                            <p>Carregada automaticamente ao abrir o CityDash.</p>
+                            <p>Usada quando nenhuma cidade foi escolhida ainda.</p>
                         </div>
                     </div>
                     <p class="cidadeAtual"><i class="bi bi-geo-alt-fill"></i> Atual: <strong id="cidadeAtualConfig">São Paulo, SP</strong></p>
@@ -346,6 +325,36 @@
                             <button class="butPerigo" id="butApagarTudo"><i class="bi bi-trash3"></i> Apagar todas</button>
                         </div>
                     </div>
+                </section>
+
+                <section class="card secaoConfig sobre">
+                        <div class="sobreTexto">
+                            <div class="cabecalhoSecao">
+                            <span class="iconeSecao azul"><i class="bi bi-info-circle"></i></span>
+                            <div>
+                                <h2>Sobre o CityDash</h2>
+                                <p>Informações sobre o projeto.</p>
+                            </div>
+                        </div>
+                            <p class="descSobre">CityDash é uma aplicação web que reúne informações úteis sobre o
+                                clima, horário, localização e muito mais, para deixar o seu dia mais prático.</p>
+                            <div class="tecnologias">
+                                <span class="selo html"><i class="bi bi-filetype-html"></i> HTML5</span>
+                                <span class="selo css"><i class="bi bi-filetype-css"></i> CSS3</span>
+                                <span class="selo js"><i class="bi bi-filetype-js"></i> JavaScript</span>
+                            </div>
+                        </div>
+                        <svg class="sobreIlustracao" viewBox="0 0 220 140" aria-hidden="true">
+                            <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <path class="linhaAzul" d="M10 132h200" />
+                                <path class="linhaAzul" d="M28 132V92h18v40M52 132V70h16v62M150 132V60h14v72M170 132V84h20v48M194 132v-30h12v30" />
+                                <path class="linhaAzul" d="M56 80h8M56 92h8M56 104h8M154 72h6M154 86h6M154 100h6M174 96h12M174 110h12" />
+                                <path class="linhaAmarela" d="M100 132l18-118 18 118" />
+                                <path class="linhaAmarela" d="M106 132l12-90 12 90" />
+                                <path class="linhaAmarela" d="M118 14 72 132M118 14 82 132M118 14 92 132M118 14l46 118M118 14l36 118M118 14l26 118" />
+                                <path class="linhaAmarela" d="M70 118c16-6 32-8 48-8s32 2 48 8" />
+                            </g>
+                        </svg>
                 </section>
             </div>
         </main>

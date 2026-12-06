@@ -10,14 +10,13 @@ const inputAnotacao = document.querySelector('#inputAnotacao');
 const butAnotacao = document.querySelector('#butAnotacao');
 const colunaPendentesEl = document.querySelector('.colunaPendentes');
 const colunaConcluidasEl = document.querySelector('.colunaConcluidas');
-const zonaSoltarEl = document.querySelector('.zonaSoltar');
 const miniLocal = document.querySelector('.miniLocal');
 const miniTemp = document.querySelector('.miniTemp');
 const miniDesc = document.querySelector('.miniDesc');
 const miniIcone = document.querySelector('.imgMiniClima');
 
-// Nome padrão que aparece na saudação do banner (pode ser trocado na página de Configurações)
-const NOME_PADRAO = 'Rian';
+// Nome padrão que aparece na saudação do banner (cada pessoa pode trocar na página de Configurações)
+const NOME_PADRAO = 'Usuário';
 
 // Cidade carregada ao abrir o painel, caso o usuário ainda não tenha salvo outra nas Configurações
 const CIDADE_PADRAO = { nome: 'São Paulo, SP', lat: -23.5475, lon: -46.63611 };
@@ -27,6 +26,7 @@ const CHAVE_TEMA = 'citydash:tema';
 const CHAVE_CIDADE = 'citydash:cidade';
 const CHAVE_ANOTACOES = 'citydash:anotacoes';
 const CHAVE_NOME = 'citydash:nome';
+const CHAVE_CLIMA = 'citydash:clima';
 
 let nomeUsuario = localStorage.getItem(CHAVE_NOME) || NOME_PADRAO;
 
@@ -313,18 +313,45 @@ function renderCarregandoClima() {
     `;
 }
 
+// Desenha todos os cards que dependem do clima (clima, horário, mapa e previsão)
+function mostrarDadosClima(registro) {
+    const { lat, lon, nome, dados, atualizadoEm } = registro;
+    renderClima(dados, nome);
+    iniciarRelogio(dados.timezone, atualizadoEm);
+    renderMapa(lat, lon, nome);
+    renderPrevisao(dados.daily, nome, dados.timezone);
+}
+
+// Último local e clima exibidos ficam salvos no localStorage,
+// assim os dados não somem ao recarregar a página
+function lerClimaSalvo() {
+    try {
+        return JSON.parse(localStorage.getItem(CHAVE_CLIMA));
+    } catch (e) {
+        return null;
+    }
+}
+
 // Carrega o clima do local pelas coordenadas
 async function carregarClimaPorCoordenadas(lat, lon, nomeLocal) {
+    const salvo = lerClimaSalvo();
+    const mesmoLocal = salvo && salvo.lat === lat && salvo.lon === lon;
+
     setStatus('Carregando clima...');
-    renderCarregandoClima();
+    if (!mesmoLocal) renderCarregandoClima();
+
     try {
         const dados = await buscarClima(lat, lon);
-        renderClima(dados, nomeLocal);
-        iniciarRelogio(dados.timezone);
-        renderMapa(lat, lon, nomeLocal);
-        renderPrevisao(dados.daily, nomeLocal);
+        const registro = { lat, lon, nome: nomeLocal, dados, atualizadoEm: Date.now() };
+        localStorage.setItem(CHAVE_CLIMA, JSON.stringify(registro));
+        mostrarDadosClima(registro);
         setStatus('');
     } catch (e) {
+        if (mesmoLocal) {
+            // Sem internet ou API fora do ar: continua mostrando os dados salvos
+            setStatus('Não foi possível atualizar. Mostrando os últimos dados salvos.', 'erro');
+            return;
+        }
         climaEl.innerHTML = `
             <div class="estadoVazio">
                 <i class="bi bi-cloud-slash"></i>
@@ -379,7 +406,7 @@ function renderEstruturaHorario() {
 }
 
 // Função para iniciar o relógio
-function iniciarRelogio(timezone) {
+function iniciarRelogio(timezone, atualizadoEm) {
     if (horarioInterval) clearInterval(horarioInterval);
 
     renderEstruturaHorario();
@@ -395,9 +422,9 @@ function iniciarRelogio(timezone) {
         weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
     });
 
-    // Horário em que os dados do clima foram carregados
+    // Horário em que os dados do clima foram buscados na API
     document.getElementById('ultimaAtualizacao').textContent =
-        `Última atualização: ${formatoHora.format(new Date())}`;
+        `Última atualização: ${formatoHora.format(new Date(atualizadoEm || Date.now()))}`;
 
     function atualizarRelogio() {
         const agora = new Date();
@@ -582,7 +609,7 @@ function moverAnotacao(id, tipo) {
     salvarAnotacoes();
 }
 
-[colunaPendentesEl, colunaConcluidasEl, zonaSoltarEl].forEach((coluna) => {
+[colunaPendentesEl, colunaConcluidasEl].forEach((coluna) => {
     coluna.addEventListener('dragover', (e) => {
         e.preventDefault(); // obrigatório pra permitir o drop
         coluna.classList.add('arrastandoSobre');
@@ -601,14 +628,7 @@ function moverAnotacao(id, tipo) {
         const itemEl = document.getElementById(id);
         if (!itemEl) return;
 
-        let tipo;
-        if (coluna === zonaSoltarEl) {
-            // A zona de soltar manda a anotação para a coluna oposta
-            tipo = itemEl.classList.contains('atividadePendente') ? 'concluida' : 'pendente';
-        } else {
-            tipo = coluna === colunaPendentesEl ? 'pendente' : 'concluida';
-        }
-
+        const tipo = coluna === colunaPendentesEl ? 'pendente' : 'concluida';
         moverAnotacao(id, tipo);
     });
 });
@@ -748,9 +768,14 @@ const previsaoEl = document.querySelector('.previsao');
 
 const DIAS_SEMANA = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 
-function renderPrevisao(diario, nomeLocal) {
+function renderPrevisao(diario, nomeLocal, timezone) {
+    // Data de hoje (AAAA-MM-DD) no fuso da cidade; dias que já passaram não aparecem
+    const hoje = new Intl.DateTimeFormat('en-CA', { timeZone: timezone }).format(new Date());
+
     const dias = diario.time.map((dataStr, i) => {
-        const label = i === 0
+        if (dataStr < hoje) return '';
+
+        const label = dataStr === hoje
             ? 'Hoje'
             : DIAS_SEMANA[new Date(dataStr + 'T00:00:00Z').getUTCDay()];
 
@@ -995,10 +1020,19 @@ document.addEventListener('click', (e) => {
 
 /* ===== INÍCIO: carrega a cidade padrão ===== */
 
-const cidadeInicial = lerCidadeSalva();
-cidadeAtualConfig.textContent = cidadeInicial.nome;
+cidadeAtualConfig.textContent = lerCidadeSalva().nome;
 mostrarPagina();
-carregarClimaPorCoordenadas(cidadeInicial.lat, cidadeInicial.lon, cidadeInicial.nome);
+
+// Se já existe um local salvo, mostra os dados na hora e depois atualiza pela API.
+// Senão, carrega a cidade padrão.
+const climaSalvo = lerClimaSalvo();
+if (climaSalvo && climaSalvo.dados) {
+    mostrarDadosClima(climaSalvo);
+    carregarClimaPorCoordenadas(climaSalvo.lat, climaSalvo.lon, climaSalvo.nome);
+} else {
+    const cidadeInicial = lerCidadeSalva();
+    carregarClimaPorCoordenadas(cidadeInicial.lat, cidadeInicial.lon, cidadeInicial.nome);
+}
 
 // ESSA PARTE DE BAIXO AQUI É PARA O MAPA NÃO QUEBRAR EM CELULARES
 let resizeTimeout;

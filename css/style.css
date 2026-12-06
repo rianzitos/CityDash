@@ -1181,6 +1181,49 @@ a {
     font-size: 1.45rem;
 }
 
+.infoAnotacoes {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.1rem;
+}
+
+/* dica de que as anotações podem ser arrastadas */
+.dicaArrastar {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.32rem 0.7rem;
+    border-radius: 999px;
+    border: 1px dashed var(--borda-forte);
+    color: var(--texto-2);
+    font-size: 0.74rem;
+}
+
+.dicaArrastar i {
+    color: var(--azul-claro);
+}
+
+body.modoArrastar .dicaArrastar {
+    border-color: var(--azul);
+    background-color: rgba(47, 123, 255, 0.12);
+}
+
+.textoToque {
+    display: none;
+}
+
+/* em telas de toque o arrastar não funciona: mostra a outra dica */
+@media (hover: none) {
+    .textoMouse {
+        display: none;
+    }
+
+    .textoToque {
+        display: inline;
+    }
+}
+
 .salvoNavegador {
     display: flex;
     align-items: center;
@@ -1258,9 +1301,9 @@ a {
 
 .anotacoesColunas {
     display: grid;
-    grid-template-columns: 1fr 1fr 0.85fr;
+    grid-template-columns: 1fr 1fr;
     gap: 1rem;
-    min-height: 14rem;
+    min-height: 12rem;
 }
 
 .colunaPendentes,
@@ -1466,41 +1509,13 @@ a {
     opacity: 1;
 }
 
-/* zona de soltar */
-.zonaSoltar {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.7rem;
-    border: 2px dashed var(--borda-forte);
-    border-radius: 12px;
-    color: var(--texto-suave);
-    font-size: 0.82rem;
-    text-align: center;
-    line-height: 1.45;
-    padding: 1rem;
-    transition: border-color 0.2s, background-color 0.2s, color 0.2s;
-}
-
-.zonaSoltar i {
-    font-size: 1.7rem;
-    color: var(--azul-claro);
-}
-
 /* DRAG AND DROP */
 .arrastando {
     opacity: 0.4;
 }
 
-body.modoArrastar .zonaSoltar {
-    border-color: var(--azul);
-    color: var(--texto-2);
-}
-
 .colunaPendentes.arrastandoSobre,
-.colunaConcluidas.arrastandoSobre,
-.zonaSoltar.arrastandoSobre {
+.colunaConcluidas.arrastandoSobre {
     outline: 2px dashed var(--azul-claro);
     outline-offset: -5px;
     background-color: rgba(47, 123, 255, 0.12);
@@ -1561,9 +1576,11 @@ body.modoArrastar .zonaSoltar {
     color: #ffffff;
 }
 
-/* card sobre */
+/* card sobre (página de configurações) */
 .sobre {
+    grid-column: 1 / -1;
     overflow: hidden;
+    min-height: 13rem;
 }
 
 .sobreTexto {
@@ -1571,18 +1588,6 @@ body.modoArrastar .zonaSoltar {
     min-width: 0;
     position: relative;
     z-index: 1;
-}
-
-.titSobre {
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-    font-weight: 700;
-    font-size: 0.98rem;
-}
-
-.titSobre i {
-    font-size: 1.2rem;
 }
 
 .descSobre {
@@ -2305,15 +2310,6 @@ body.modoArrastar .zonaSoltar {
         grid-column: 1 / -1;
     }
 
-    .anotacoesColunas {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .zonaSoltar {
-        grid-column: 1 / -1;
-        flex-direction: row;
-        min-height: 4rem;
-    }
 
 }
 
@@ -2469,13 +2465,8 @@ body.modoArrastar .zonaSoltar {
         grid-row: auto;
     }
 
-    .cardsInfo .cardClima,
-    .zonaSoltar {
+    .cardsInfo .cardClima {
         grid-column: auto;
-    }
-
-    .zonaSoltar {
-        display: none;
     }
 
     .anotacoesTopo {
@@ -2533,6 +2524,10 @@ body.modoArrastar .zonaSoltar {
 
     .anotacoesInput {
         flex-direction: column;
+    }
+
+    .anotacoesInput input {
+        flex: none;
     }
 
     .listaPrevisao {
