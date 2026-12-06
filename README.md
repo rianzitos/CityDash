@@ -27,6 +27,12 @@ O projeto foi desenvolvido como exercício prático de integração com múltipl
 - 📰 Notícia em destaque do dia
 - 💬 Frase motivacional diária
 - ✅ Quadro de anotações (estilo kanban) com **drag and drop** entre "Pendentes" e "Concluídas"
+- ⚙️ Página de Configurações separada do painel (tema, nome, cidade padrão, anotações e sobre o projeto)
+- 🌗 Tema claro, escuro ou automático (segue o sistema), salvo no navegador
+- 🏙️ Último local e dados de clima salvos no navegador: nada some ao recarregar a página
+- 🙋 Nome do usuário configurável (aparece na saudação do painel)
+- 🏙️ Cidade padrão configurável, usada quando nenhuma cidade foi escolhida ainda
+- 💾 Anotações salvas no navegador (localStorage), com contadores e conclusão pelo checkbox
 - 📱 Layout totalmente responsivo (desktop, tablet e celular)
 
 ## 🔌 APIs utilizadas
@@ -77,8 +83,7 @@ CityDash/
 ## ⚠️ Limitações conhecidas
 
 - As notícias e a frase do dia dependem dos limites de requisição gratuita das respectivas APIs
-- Os dados de clima/previsão/mapa/relógio só aparecem após uma busca de cidade ou uso da localização atual
-- As anotações ficam apenas em memória — não há persistência entre recarregamentos de página
+- O tema, o nome, a cidade, os dados de clima e as anotações ficam salvos apenas no navegador usado (localStorage), sem sincronização entre dispositivos
 
 ## 👤 Autor
 
