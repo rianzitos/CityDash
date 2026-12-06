@@ -80,9 +80,10 @@ CityDash/
    php -S localhost:8000
    ```
 
-## ⚠️ Limitações conhecidas
+## ⚠️ Limitações e vulnerabilidades conhecidas
 
-- As notícias e a frase do dia dependem dos limites de requisição gratuita das respectivas APIs
+- **Chaves de API expostas no front-end:** as chaves da TheNewsAPI e da API Ninjas ficam escritas em `js/script.js`. Como o CityDash é um site estático (só HTML, CSS e JavaScript, sem servidor próprio), qualquer pessoa pode ver essas chaves pelo código-fonte da página ou pelas ferramentas do desenvolvedor do navegador e usá-las em outros lugares. Por isso, use apenas chaves de planos gratuitos, sem cartão de crédito vinculado. Para esconder as chaves de verdade, seria preciso um intermediário no servidor (por exemplo, Netlify Functions) que guardasse as chaves em variáveis de ambiente e fizesse as requisições no lugar do navegador
+- As notícias e a frase do dia dependem dos limites de requisição gratuita das respectivas APIs. Esse limite é compartilhado entre todos os visitantes do site: cada visita gasta uma requisição de cada API
 - O tema, o nome, a cidade, os dados de clima e as anotações ficam salvos apenas no navegador usado (localStorage), sem sincronização entre dispositivos
 
 ## 👤 Autor
